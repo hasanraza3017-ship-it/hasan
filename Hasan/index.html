@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kiran Special Valentine 💘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff9ec4,#ffd6ec);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:22px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+  width:95%;
+  max-width:380px;
+  z-index:2;
+}
+
+.photo{
+  width:70%;
+  max-width:230px;
+  border-radius:14px;
+  display:none; /* ✅ hidden initially */
+}
+
+#typing{
+  font-size:22px;
+  font-weight:bold;
+  color:#ff2f6d;
+  height:30px;
+  margin:10px 0;
+}
+
+button{
+  padding:12px 18px;
+  margin:8px;
+  border:none;
+  border-radius:12px;
+  font-size:15px;
+  cursor:pointer;
+}
+
+#yesBtn{background:#ff4d88;color:white;}
+#noBtn{background:#e0e0e0;}
+#shareBtn{
+  background:#25D366;
+  color:white;
+  width:90%;
+  display:none;
+}
+
+.popup{
+  position:fixed;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  background:rgba(0,0,0,.35);
+  z-index:5;
+}
+
+.popupBox{
+  background:white;
+  padding:20px;
+  border-radius:16px;
+  font-size:20px;
+}
+
+.heart{
+  position:fixed;
+  animation:fall 2s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg) scale(.6);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+  <!-- ✅ hidden photo -->
+  <img src="valentine.png" id="photo" class="photo">
+
+  <div id="typing"></div>
+
+  <p id="q">Kiran 💌 Will you be my Valentine?</p>
+
+  <button id="yesBtn">YES 😍</button>
+  <button id="noBtn">NO 😜</button>
+
+  <br>
+  <button id="shareBtn">Share With Love 💬</button>
+
+</div>
+
+<div id="popup" class="popup">
+  <div class="popupBox">
+    💘 Kiran Accepted Successfully 😄
+  </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const typingDiv = document.getElementById("typing");
+const popup = document.getElementById("popup");
+const music = document.getElementById("music");
+const shareBtn = document.getElementById("shareBtn");
+const photo = document.getElementById("photo");
+const q = document.getElementById("q");
+
+/* NO runs away 😄 */
+noBtn.onclick = ()=>{
+  noBtn.style.position="fixed";
+  noBtn.style.left=Math.random()*85+"vw";
+  noBtn.style.top=Math.random()*85+"vh";
+};
+
+/* YES click — reveal everything */
+yesBtn.onclick = ()=>{
+
+  // show photo
+  photo.style.display="block";
+
+  // hide question + buttons
+  yesBtn.style.display="none";
+  noBtn.style.display="none";
+  q.style.display="none";
+
+  // start music
+  music.play().catch(()=>{});
+
+  // show popup + share button
+  popup.style.display="flex";
+  shareBtn.style.display="inline-block";
+
+  // start typing
+  startTyping();
+
+  // hearts burst
+  heartBurst();
+};
+
+/* typing */
+function startTyping(){
+  const text="Your Valentine is Here Kiran 💖";
+  let i=0;
+  typingDiv.innerHTML="";
+  (function t(){
+    if(i<text.length){
+      typingDiv.innerHTML+=text[i++];
+      setTimeout(t,60);
+    }
+  })();
+}
+
+/* hearts burst */
+function heartBurst(){
+  for(let i=0;i<200;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=["💖","💘","💕","❤️"][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.top="-20px";
+    h.style.fontSize=(Math.random()*28+16)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2000);
+  }
+}
+
+/* WhatsApp share */
+shareBtn.onclick = ()=>{
+  const msg = encodeURIComponent(
+    "💘 Kiran Special Valentine Surprise 👉 " + location.href
+  );
+  window.open("https://wa.me/?text="+msg,"_blank");
+};
+</script>
+
+</body>
+</html>
